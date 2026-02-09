@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fall Detection System</title>
+  <style>
+    #alert {
+      display: none;
+      color: white;
+      background: red;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="alert">🚨 FALL DETECTED!</div>
+
+  <h2>Live Fall Detection</h2>
+  <img src="{{ url_for('video') }}" width="720">
+
+  <script>
+    setInterval(() => {
+      fetch('/status')
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById('alert').style.display =
+            data.fall ? 'block' : 'none';
+        });
+    }, 500);
+  </script>
+
+</body>
+</html>
