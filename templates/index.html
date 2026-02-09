@@ -2,25 +2,77 @@
 <html>
 <head>
   <title>Fall Detection System</title>
+
   <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b4f6c;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h2 {
+      margin: 20px 0;
+      letter-spacing: 1px;
+    }
+
     #alert {
       display: none;
-      color: white;
-      background: red;
-      padding: 15px;
-      font-size: 22px;
+      background: #d90429;
+      padding: 14px 30px;
+      font-size: 20px;
       font-weight: bold;
-      margin-bottom: 10px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    .video-box {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    img {
+      width: 720px;
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 10px 0;
+      font-size: 18px;
+      opacity: 0.85;
+      background-color:rgb(3, 7, 9);
+      border-radius: 10px;
+      padding: 10px;
       text-align: center;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 10px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
+
 <body>
 
-  <div id="alert">🚨 FALL DETECTED!</div>
+  <h2>Live Fall Detection Monitoring</h2>
 
-  <h2>Live Fall Detection</h2>
-  <img src="{{ url_for('video') }}" width="720">
+  <div id="alert">🚨 FALL DETECTED</div>
+
+  <div class="video-box">
+    <img src="{{ url_for('video') }}">
+  </div>
+
+  <footer>
+    Made by Pi Innovations
+  </footer>
 
   <script>
     setInterval(() => {
